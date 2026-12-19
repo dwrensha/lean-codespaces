@@ -6,17 +6,12 @@
     "dockerfile": "Dockerfile"
   },
 
-  // Runs while a Codespaces prebuild is made, so that new codespaces start
-  // with Lean installed and Mathlib's compiled files already downloaded.
-  // The df calls record disk space before setup and at a failure,
-  // to diagnose "No space left on device" errors.
-  "onCreateCommand": "df -h /workspaces; lake exe cache get && lake build || { df -h /workspaces; exit 1; }",
+  // Installs Lean and downloads Mathlib's compiled files, still packed.
+  // Runs while a Codespaces prebuild is made.
+  "onCreateCommand": "lake exe cache get-",
 
-  // A new 32 GB machine has only about 12 GB free during setup,
-  // which is not enough for Lean and Mathlib's unpacked cache.
-  "hostRequirements": {
-    "storage": "64gb"
-  },
+  // Unpacks them when the codespace first opens.
+  "postCreateCommand": ".devcontainer/unpack-mathlib.sh",
 
   "customizations": {
     "vscode": {
