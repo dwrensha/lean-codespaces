@@ -12,6 +12,12 @@
   // to diagnose "No space left on device" errors.
   "onCreateCommand": "df -h /workspaces; lake exe cache get && lake build || { df -h /workspaces; exit 1; }",
 
+  // A new 32 GB machine has only about 12 GB free during setup,
+  // which is not enough for Lean and Mathlib's unpacked cache.
+  "hostRequirements": {
+    "storage": "64gb"
+  },
+
   "customizations": {
     "vscode": {
       "extensions": ["leanprover.lean4"]
