@@ -8,7 +8,9 @@
 
   // Runs while a Codespaces prebuild is made, so that new codespaces start
   // with Lean installed and Mathlib's compiled files already downloaded.
-  "onCreateCommand": "lake exe cache get && lake build",
+  // The df calls record disk space before setup and at a failure,
+  // to diagnose "No space left on device" errors.
+  "onCreateCommand": "df -h /workspaces; lake exe cache get && lake build || { df -h /workspaces; exit 1; }",
 
   "customizations": {
     "vscode": {
